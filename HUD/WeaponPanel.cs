@@ -15,9 +15,9 @@ namespace EFTBallisticCalculator.HUD
         public static ConfigEntry<Color> Color;
 
 
-        public static ItemAttributeClass? recoilAttr;// = weapon.Attributes.FirstOrDefault(a => a.Id == EItemAttributeId.RecoilUp);
-        public static ItemAttributeClass? recoilbackAttr;// = weapon.Attributes.FirstOrDefault(a => a.Id == EItemAttributeId.Velocity);
-        public static ItemAttributeClass? moaAttr;// = weapon.Attributes.FirstOrDefault(a => a.Id == EItemAttributeId.Velocity);
+        public static ItemAttribute? recoilAttr;// = weapon.Attributes.FirstOrDefault(a => a.Id == EItemAttributeId.RecoilUp);
+        public static ItemAttribute? recoilbackAttr;// = weapon.Attributes.FirstOrDefault(a => a.Id == EItemAttributeId.Velocity);
+        public static ItemAttribute? moaAttr;// = weapon.Attributes.FirstOrDefault(a => a.Id == EItemAttributeId.Velocity);
         public static Weapon? weaponCache;
 
         // 性能优化：静态复用 GUIContent，避免每帧 new 产生 GC Alloc
@@ -117,7 +117,7 @@ namespace EFTBallisticCalculator.HUD
             int maxMagCount = 0;
 
             var chamber = weapon.Chambers?.FirstOrDefault();
-            if (chamber?.ContainedItem is AmmoItemClass chamberBullet)
+            if (chamber?.ContainedItem is Ammo chamberBullet)
             {
                 chamberAmmoName = chamberBullet.ShortName.Localized();
             }
@@ -128,7 +128,7 @@ namespace EFTBallisticCalculator.HUD
                 currentMagCount = mag.Count;
                 maxMagCount = mag.MaxCount;
 
-                if (mag.Cartridges?.Items?.LastOrDefault() is AmmoItemClass topBullet)
+                if (mag.Cartridges?.Items?.LastOrDefault() is Ammo topBullet)
                 {
                     nextAmmoName = topBullet.ShortName.Localized();
                 }

@@ -35,7 +35,7 @@ namespace EFTBallisticCalculator
             for (int tick = 0; tick < 1000; tick++)
             {
                 float vMag = vel.magnitude;
-                float dragAcc = EftBulletClass.CalculateG1DragCoefficient(vMag) * dragMult;
+                float dragAcc = Shot.CalculateG1DragCoefficient(vMag) * dragMult;
                 Vector3 acc = Gravity + (airFactor * -dragAcc * vMag * vMag / (mKg * 2f)) * vel.normalized;
 
                 Vector3 nextPos = pos + vel * dt + 0.5f * acc * dt * dt;
@@ -151,7 +151,7 @@ namespace EFTBallisticCalculator
         {
             PluginsCore._currentFC = PluginsCore.CorrectPlayer.HandsController as EFT.Player.FirearmController;
 
-            if (PluginsCore._currentFC != null && PluginsCore._currentFC.Item != null && PluginsCore._currentFC.Item.Chambers.Length > 0 && PluginsCore._currentFC.Item.Chambers[0].ContainedItem is AmmoItemClass currentAmmo)
+            if (PluginsCore._currentFC != null && PluginsCore._currentFC.Item != null && PluginsCore._currentFC.Item.Chambers.Length > 0 && PluginsCore._currentFC.Item.Chambers[0].ContainedItem is EFT.InventoryLogic.Ammo currentAmmo)
             {
                 PluginsCore._hasAmmo = true;
                 PluginsCore._currentSpeed = currentAmmo.AmmoTemplate.InitialSpeed * PluginsCore._currentFC.Item.SpeedFactor;

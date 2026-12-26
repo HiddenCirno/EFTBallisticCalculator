@@ -357,7 +357,7 @@ namespace EFTBallisticCalculator.HUD
             try
             {
                 // 调用原版底层方法翻译俄语名字 (常用于狗牌)
-                return GStruct21.ConvertToLatinic(nickname);
+                return DebugGroupStruct.ConvertToLatinic(nickname);
             }
             catch
             {

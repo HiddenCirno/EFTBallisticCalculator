@@ -130,7 +130,7 @@ namespace EFTBallisticCalculator.HUD
                         //string effectName = (!type.Contains("encumber") && !type.Contains("over") && !type.Contains("weight") && !type.Contains("exhaustion") && variation != null && variation.BuffType != GClass3056.EBuffType.Stimulant) ? variation.Buffs?.FirstOrDefault()?.Text ?? "" : "";
                         //怪了, 怎么改都滤不掉超重
                         //暂且搁置吧
-                        string effectName = (variation != null && variation.BuffType != GClass3056.EBuffType.Stimulant) ? variation.Buffs?.FirstOrDefault()?.Text?.Localized() ?? "" : "";
+                        string effectName = (variation != null && variation.BuffType != EFT.HealthSystem.EffectDescription.EBuffType.Stimulant) ? variation.Buffs?.FirstOrDefault()?.Text?.Localized() ?? "" : "";
                         var notInBlackList = (effectName != "SevereMusclePain" && effectName != "MildMusclePain" && effectName != "Exhaustion");
                         if (!string.IsNullOrEmpty(effectName) && notInBlackList && part != EBodyPart.Head && part != EBodyPart.Chest)
                         {
@@ -154,7 +154,7 @@ namespace EFTBallisticCalculator.HUD
             // --- 区块 3：战斗与耐力 ---
             HUDManager.DrawShadowLabel(new Rect(finalX, currentY, rectWidth, 25), LocaleManager.Get("health_endur_title"), mainColor, titleStyle); currentY += lh;
 
-            float weight = physCtrl.IobserverToPlayerBridge_0.TotalWeight;
+            float weight = physCtrl._playerBridge.TotalWeight;
             float overWeight = physCtrl.BaseOverweightLimits.x;
             float maxWeight = physCtrl.BaseOverweightLimits.y;
             float weightLimit = weight >= overWeight ? maxWeight : overWeight;

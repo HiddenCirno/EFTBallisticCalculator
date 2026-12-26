@@ -6,7 +6,6 @@ using System.Reflection.Emit;
 using System.Xml.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
-using static GClass1460;
 
 namespace EFTBallisticCalculator.HUD
 {

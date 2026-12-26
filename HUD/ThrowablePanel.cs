@@ -73,7 +73,7 @@ namespace EFTBallisticCalculator.HUD
                 if (containerItem == null) return;
                 foreach (var item in containerItem.GetAllItems())
                 {
-                    if (item is ThrowWeapItemClass grenade)
+                    if (item is ThrowWeap grenade)
                     {
                         string gName = grenade.Name.Localized();
                         if (grenadeCounts.ContainsKey(gName)) grenadeCounts[gName]++;

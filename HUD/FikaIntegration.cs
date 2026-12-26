@@ -74,11 +74,13 @@ namespace EFTBallisticCalculator.HUD
             {
                 try
                 {
-                    hydr = fikaHealth.HealthValue_1.Current;
-                    hydrmax = fikaHealth.HealthValue_1.Maximum;
+                    // Fika 2.x：ObservedHealthController 继承 EFT 的 NetworkHealthController，
+                    // 直接使用基类标准 Hydration/Energy 接口（4.0 的 HealthValue_1/0 已移除）
+                    hydr = fikaHealth.Hydration.Current;
+                    hydrmax = fikaHealth.Hydration.Maximum;
 
-                    energy = fikaHealth.HealthValue_0.Current;
-                    energymax = fikaHealth.HealthValue_0.Maximum;
+                    energy = fikaHealth.Energy.Current;
+                    energymax = fikaHealth.Energy.Maximum;
                 }
                 catch (Exception)
                 {
